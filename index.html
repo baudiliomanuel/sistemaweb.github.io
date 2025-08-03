@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Interactiva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 20px;
+        }
+        .oculto {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Página Interactiva!</h1>
+    
+    <div>
+        <button onclick="saludar()">Saludar</button>
+        <button onclick="cambiarColor()">Cambiar Color</button>
+        <button onclick="mostrarFormulario()">Mostrar Formulario</button>
+    </div>
+    
+    <div id="resultado"></div>
+    
+    <div id="formulario" class="oculto">
+        <h2>Formulario</h2>
+        <input type="text" id="nombre" placeholder="Escribe tu nombre">
+        <button onclick="enviarFormulario()">Enviar</button>
+    </div>
+    
+    <script>
+        function saludar() {
+            document.getElementById('resultado').innerHTML = '¡Hola! Bienvenido a esta página interactiva.';
+            document.getElementById('resultado').style.backgroundColor = '#f8f8f8';
+        }
+        
+        function cambiarColor() {
+            const colores = ['#ffcccc', '#ccffcc', '#ccccff', '#ffffcc', '#ffccff'];
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+            document.body.style.backgroundColor = colorAleatorio;
+            document.getElementById('resultado').innerHTML = '¡Color cambiado!';
+        }
+        
+        function mostrarFormulario() {
+            document.getElementById('formulario').classList.toggle('oculto');
+        }
+        
+        function enviarFormulario() {
+            const nombre = document.getElementById('nombre').value;
+            if(nombre) {
+                document.getElementById('resultado').innerHTML = `¡Hola, ${nombre}! Gracias por usar el formulario.`;
+                document.getElementById('resultado').style.backgroundColor = '#e6f7ff';
+                document.getElementById('formulario').classList.add('oculto');
+            } else {
+                document.getElementById('resultado').innerHTML = 'Por favor, escribe tu nombre.';
+            }
+        }
+    </script>
+</body>
+</html>
